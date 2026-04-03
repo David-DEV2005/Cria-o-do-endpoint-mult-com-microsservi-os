@@ -1,0 +1,44 @@
+version: '3.7'
+services:
+
+    ping:
+        build: ping
+
+    calc:
+        build: calc
+
+    soma:
+        build: soma
+
+    sub:
+        build: sub
+
+    nginx:
+        container_name: nginx
+        build: nginx
+        ports:
+            - 8080:80
+        depends_on:
+           - ping
+           - calc
+           - soma
+           - sub
+           - mult_1
+           - mult_2
+           - mult_backup
+           
+    mult_1:
+        build: ./mult
+        expose:
+             
+            - "80"
+    mult_2:
+      build: ./mult
+      expose:
+            - "80"
+
+    mult_backup:
+        build: ./mult
+        expose:
+             
+            - "80"
